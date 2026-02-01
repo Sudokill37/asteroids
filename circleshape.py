@@ -1,3 +1,4 @@
+import math
 import pygame
 
 # Base class for game objects
@@ -20,3 +21,11 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt):
         # must override
         pass
+
+    def collides_with(self, other):
+        distance_vector = self.position - other.position
+        mag2 = self.position.distance_to(other.position)
+        if mag2 <= self.radius + other.radius:
+            return True
+        else:
+            return False
